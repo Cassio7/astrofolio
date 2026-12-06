@@ -1,26 +1,40 @@
+import type { ComponentType } from "react";
 import {
   Angular,
   Astro,
-  C,
+  ClaudeAI,
   Docker,
   Git,
-  Java,
+  JavaScript,
+  Jest,
   MongoDB,
   Linux,
   MySQL,
   NestJS,
   NextJs,
   NodeJs,
-  PHP,
+  Playwright,
   PostgreSQL,
   Python,
   React,
   Redis,
+  RustDark,
+  RustLight,
   TailwindCSS,
   TypeScript,
 } from "developer-icons";
 
-export const TECH_STACK = [
+type Icon = ComponentType<{ className?: string }>;
+
+type TechStackItem = {
+  title: string;
+  href: string;
+  icon: Icon;
+  // variant shown in dark mode, for logos that are black on their default variant
+  iconDark?: Icon;
+};
+
+export const TECH_STACK: TechStackItem[] = [
   // Programming Languages
   {
     title: "TypeScript",
@@ -28,24 +42,20 @@ export const TECH_STACK = [
     icon: TypeScript,
   },
   {
+    title: "JavaScript",
+    href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    icon: JavaScript,
+  },
+  {
     title: "Python",
     href: "https://www.python.org/",
     icon: Python,
   },
   {
-    title: "Java",
-    href: "https://www.java.com/",
-    icon: Java,
-  },
-  {
-    title: "PHP",
-    href: "https://www.php.net/",
-    icon: PHP,
-  },
-  {
-    title: "C",
-    href: "https://www.c-language.org/",
-    icon: C,
+    title: "Rust",
+    href: "https://www.rust-lang.org/",
+    icon: RustDark,
+    iconDark: RustLight,
   },
 
   // Frontend Technologies
@@ -94,9 +104,9 @@ export const TECH_STACK = [
     icon: PostgreSQL,
   },
   {
-    title: "MySQL",
-    href: "https://www.mysql.com/",
-    icon: MySQL,
+    title: "Redis",
+    href: "https://redis.io/",
+    icon: Redis,
   },
   {
     title: "MongoDB",
@@ -104,10 +114,11 @@ export const TECH_STACK = [
     icon: MongoDB,
   },
   {
-    title: "Redis",
-    href: "https://redis.io/",
-    icon: Redis,
+    title: "MySQL",
+    href: "https://www.mysql.com/",
+    icon: MySQL,
   },
+
   // DevOps & Development Tools
   {
     title: "Docker",
@@ -123,5 +134,22 @@ export const TECH_STACK = [
     title: "Linux",
     href: "https://www.kernel.org/",
     icon: Linux,
+  },
+
+  // Testing & AI Tools
+  {
+    title: "Jest",
+    href: "https://jestjs.io/",
+    icon: Jest,
+  },
+  {
+    title: "Playwright",
+    href: "https://playwright.dev/",
+    icon: Playwright,
+  },
+  {
+    title: "Claude Code",
+    href: "https://www.anthropic.com/claude-code",
+    icon: ClaudeAI,
   },
 ];

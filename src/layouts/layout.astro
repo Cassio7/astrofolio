@@ -17,6 +17,8 @@ import { ClientRouter } from "astro:transitions";
 import { SITE } from "@/lib/config";
 import { SOCIAL_LINKS } from "@/lib/constants";
 import { PROFILE_INFO } from "@/lib/constants/profile";
+import { EXPERIENCES } from "@/lib/constants/experience";
+import { EDUCATIONS } from "@/lib/constants/education";
 
 import BackToTop from "@/components/back-to-top.astro";
 import "@/styles/global.css";
@@ -54,6 +56,10 @@ const person = {
   name: SITE.author,
   url: SITE.profile,
   jobTitle: PROFILE_INFO.role,
+  worksFor: { "@type": "Organization", name: EXPERIENCES[0].company, url: EXPERIENCES[0].url },
+  alumniOf: { "@type": "CollegeOrUniversity", name: EDUCATIONS[0].institution },
+  knowsAbout: PROFILE_INFO.knowsAbout,
+  knowsLanguage: PROFILE_INFO.languages,
   sameAs: SOCIAL_LINKS.map(link => link.url),
 };
 

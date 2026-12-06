@@ -14,7 +14,20 @@ const { experience } = Astro.props;
     <span class="size-2 rounded-full bg-foreground/60"></span>
 
     <h3 class="text-xl font-bold tracking-tight">
-      {experience.company}
+      {
+        experience.url ? (
+          <a
+            href={experience.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline-offset-4 transition-opacity hover:underline hover:opacity-70"
+          >
+            {experience.company}
+          </a>
+        ) : (
+          experience.company
+        )
+      }
     </h3>
   </div>
 

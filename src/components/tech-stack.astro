@@ -28,7 +28,8 @@ import { TECH_STACK } from "@/lib/constants/tech-stack";
           >
             {item.icon && (
               <span class="flex size-5 items-center justify-center">
-                <item.icon className="size-5" />
+                <item.icon className={item.iconDark ? "size-5 dark:hidden" : "size-5"} />
+                {item.iconDark && <item.iconDark className="hidden size-5 dark:block" />}
               </span>
             )}
             <span class="truncate text-sm">{item.title}</span>
