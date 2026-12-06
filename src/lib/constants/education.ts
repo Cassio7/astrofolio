@@ -7,6 +7,7 @@ export const EDUCATIONS: Education[] = [
     title: "Bachelor's Degree (B.Sc.)",
     course: `Computer Science`,
     titleThesis: "Analysis and Evaluation of Web Application Vulnerabilities",
+    year: "2024",
     skills: [
       "Algorithms",
       "UI/UX Foundation",
@@ -26,6 +27,7 @@ export const EDUCATIONS: Education[] = [
     location: "Perugia, Italy",
     title: "Technical High School Diploma",
     course: "Computer Science",
+    year: "2019",
     skills: [
       "Operating Systems",
       "Computer Architecture",

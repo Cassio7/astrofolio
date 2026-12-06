@@ -2,87 +2,87 @@ import type { Experience } from "../types";
 
 export const EXPERIENCES: Experience[] = [
   {
-    company: "GSA",
+    company: "GSA – Gestione Servizi Aziendali",
+    url: "https://gsa.eco/",
     positions: [
       {
-        title: "Full Stack Developer",
-        year: "10.2024 - present",
+        title: "Tech Lead",
+        year: "06.2026 - present",
         description: `
-- Own the full lifecycle of the company's application suite, used by **1,000+ users**, from development and code review to deployment, monitoring and maintenance in production.
-- Build full-stack features in **TypeScript** with **NestJS** on the back end and **Angular** on the front end, designing RESTful APIs and relational data models.
-- Manage the containerized infrastructure with **Docker** and **Docker Swarm** and maintain **CI/CD** pipelines for automated build and deployment, improving system reliability and reducing downtime.
-- Administer the production **PostgreSQL** database, handling schema changes, data migrations and query performance.
-- Cut data retrieval latency by up to **500×** by adding a **Redis** caching layer to an internal CMS-driven content delivery system that serves web and mobile applications.
-- Designed and built a **real-time fleet management platform** that monitors 350+ vehicles, integrating GPS/RFID tracking and IoT telemetry to detect anomalies and send automatic alerts.
+- Lead architecture and technology choices for the company's application suite, used by **1,000+ users**, aligning them with business goals, and lead a small development team.
+- Own **4 core applications** and their **PostgreSQL** database as DBA, shipping weekly **zero-downtime releases** through a self-hosted **Gitea** CI/CD pipeline with unit and E2E tests.
+- Prepare the repositories for **agentic coding** by writing Markdown documentation with guidelines and project conventions.
             `,
         skills: [
-          "TypeScript",
-          "Angular",
-          "NestJS",
-          "REST API",
-          "Socket.IO",
-          "Node.js",
-          "TypeORM",
-          "BullMQ",
+          "Technical Leadership",
+          "Software Architecture",
           "PostgreSQL",
-          "Redis",
           "Docker",
           "Docker Swarm",
+          "Gitea",
           "CI/CD",
-          "Linux",
-          "Git",
-          "Version Control",
+          "Jest",
+          "Playwright",
+          "Claude Code",
+          "Agentic Coding",
           "Agile Methodologies",
         ],
       },
+      {
+        title: "Full-Stack Developer",
+        year: "04.2025 - 05.2026",
+        description: `
+- Implemented an online **booking and reporting** module with **NestJS**, with requests growing every month up to **1,200/month**, reducing phone calls and waiting times.
+- Cut data retrieval latency by up to **500×** with a **Redis** cache on the CMS serving web and mobile apps.
+- Built full-stack features in **TypeScript** with **NestJS** and **Angular**, designing REST APIs and integrating internal services through **RabbitMQ**.
+            `,
+        skills: [
+          "TypeScript",
+          "NestJS",
+          "Angular",
+          "Node.js",
+          "REST API",
+          "RabbitMQ",
+          "TypeORM",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "Git",
+        ],
+      },
+      {
+        title: "Software Developer Intern",
+        year: "10.2024 - 03.2025",
+        description: `
+- Built a real-time **fleet management platform** ([WasteTrucker](/projects/wastetrucker/)) for **350+ vehicles**, integrating GPS/RFID tracking and IoT telemetry with automatic alerts.
+- Detects GPS, RFID antenna and session anomalies, replacing manual vehicle-by-vehicle checks.
+            `,
+        skills: ["TypeScript", "Angular", "NestJS", "Socket.IO", "BullMQ", "PostgreSQL", "Redis"],
+      },
     ],
   },
   {
-    company: "Freelance | GreyLine Design",
-    positions: [
-      {
-        title: "Web Developer",
-        year: "06.2024 - 10-2024",
-        description: `
-- Developed a **website** for a local business, enhancing its online presence and user engagement.
-- Implemented **responsive design** principles to ensure optimal viewing across various devices, and SEO best practies to improve search engine visibility.
-- Allowed the client to easily sell local products online, increasing their sales and customer reach.
-            `,
-        skills: ["WordPress", "Elementor", "HTML", "Shopify", "SEO", "Responsive Design", "Web Development"],
-      },
-      {
-        title: "Malware Analyst",
-        year: "04.2024 - 06-2024",
-        description: `
-- Conducted a **malware analysis** on a client's WordPress website, identifying and removing a ClearFake malware infection.
-- Restored the website to a clean state, removing malicious files and cleaning up infected and unwanted plugins.
-- Wrote a detailed report on the findings and provided recommendations for future security measures.
-            `,
-        skills: ["WordPress", "Malware Analysis", "File System", "SHH"],
-      },
-    ],
-  },
-  {
-    company: "Weedea",
+    company: "WEEDEA srl",
+    url: "https://weedea.com/",
     positions: [
       {
         title: "Web Security Intern",
-        year: "06.2023 - 12/2023",
+        year: "06.2023 - 12.2023",
         description: `
-- Analysed and improved the **security** of the company's servers.
-- Created a step-by-step guide to implementing best **security practices** for server hardening.
-- Conducted **security testing** on web applications and developed my thesis based on the methodologies and results of these assessments.
+- Hardened web server and SSH access under a **zero-trust** approach, documented in a technical guide adopted by the team.
+- Ran **grey-box penetration tests**, classifying the vulnerabilities found against **OWASP**; this work became the case study of my thesis.
             `,
         skills: [
-          "Zap",
+          "ZAP",
           "Burp Suite",
           "OWASP",
           "Nikto",
-          "NMAP",
+          "Nmap",
           "Kali Linux",
-          "Security Testing",
+          "Penetration Testing",
           "Server Hardening",
-          "Latex",
+          "SSH",
+          "LaTeX",
           "Markdown",
         ],
       },
