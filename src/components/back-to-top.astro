@@ -4,17 +4,18 @@ import { buttonVariants, cn } from "@/lib/utils";
 ---
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    function handleScroll() {
-      const button = document.querySelector("#back-to-top");
-      if (!button) return;
-      if (window.scrollY < window.innerHeight) {
-        button.classList.add("scale-0");
-      } else {
-        button.classList.remove("scale-0");
-      }
+  // Defined once, so adding it again on each navigation does not register it twice
+  function handleScroll() {
+    const button = document.querySelector("#back-to-top");
+    if (!button) return;
+    if (window.scrollY < window.innerHeight) {
+      button.classList.add("scale-0");
+    } else {
+      button.classList.remove("scale-0");
     }
+  }
 
+  document.addEventListener("astro:page-load", () => {
     function backToTop() {
       const button = document.querySelector("#back-to-top");
       if (!button) return;

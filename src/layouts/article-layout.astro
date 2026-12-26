@@ -64,7 +64,7 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
 >
   <Navbar className="top-1" />
 
-  <main id="main" aria-label="Main content" class="min-h-dvh">
+  <main id="main" data-article aria-label="Main content" class="min-h-dvh">
     <div class="mx-auto max-w-3xl">
       <Pattern className="h-14">
         <LinkBtn ariaLabel="Back link" className="absolute bottom-0 left-2 z-1" href="/articles/">
@@ -105,39 +105,33 @@ const formattedDate = new Intl.DateTimeFormat("en-GB", {
 </Layout>
 
 <script>
+  function createProgressBar() {
+    const progressContainer = document.createElement("div");
+    progressContainer.className = "fixed duration-75 top-0 z-10 h-1 w-full bg-background";
+
+    const progressBar = document.createElement("div");
+    progressBar.className = "h-1 w-0 bg-primary";
+    progressBar.id = "myBar";
+
+    progressContainer.appendChild(progressBar);
+    document.body.appendChild(progressContainer);
+  }
+
+  // Registered once: the document outlives client-side navigations
+  document.addEventListener("scroll", () => {
+    const myBar = document.getElementById("myBar");
+    if (!myBar) return;
+
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    myBar.style.width = Math.ceil((winScroll / height) * 100) + "%";
+  });
+
   document.addEventListener("astro:page-load", () => {
-    function createProgressBar() {
-      const progressContainer = document.createElement("div");
-      progressContainer.className = "fixed duration-75 top-0 z-10 h-1 w-full bg-background";
+    // This script stays loaded after leaving an article, so skip the pages that aren't one
+    if (!document.querySelector("[data-article]")) return;
 
-      const progressBar = document.createElement("div");
-      progressBar.className = "h-1 w-0 bg-primary";
-      progressBar.id = "myBar";
-
-      progressContainer.appendChild(progressBar);
-
-      document.body.appendChild(progressContainer);
-    }
     createProgressBar();
-
-    /**
-     * Update the progress bar when user scrolls
-     * */
-    function updateScrollProgress() {
-      document.addEventListener("scroll", () => {
-        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = Math.ceil((winScroll / height) * 100);
-
-        if (document) {
-          const myBar = document.getElementById("myBar");
-          if (myBar) {
-            myBar.style.width = scrolled + "%";
-          }
-        }
-      });
-    }
-    updateScrollProgress();
 
     /**
      * Add copy button to code snippets in markdown
