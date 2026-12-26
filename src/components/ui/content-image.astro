@@ -1,0 +1,16 @@
+---
+import { join } from "node:path";
+import sharp from "sharp";
+
+// Replaces <img> in MDX content: images in public/ get their real size, so the text doesn't shift while they load
+interface Props {
+  src: string;
+  alt?: string;
+}
+
+const { src, alt = "", ...rest } = Astro.props;
+
+const { width, height } = src.startsWith("/") ? await sharp(join(process.cwd(), "public", src)).metadata() : {};
+---
+
+<img {src} {alt} {width} {height} decoding="async" {...rest} />
