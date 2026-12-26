@@ -4,17 +4,18 @@ import { buttonVariants, cn } from "@/lib/utils";
 ---
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    function handleScroll() {
-      const button = document.querySelector("#back-to-top");
-      if (!button) return;
-      if (window.scrollY < window.innerHeight) {
-        button.classList.add("scale-0");
-      } else {
-        button.classList.remove("scale-0");
-      }
+  // Defined once, so adding it again on each navigation does not register it twice
+  function handleScroll() {
+    const button = document.querySelector("#back-to-top");
+    if (!button) return;
+    if (window.scrollY < window.innerHeight) {
+      button.classList.add("scale-0");
+    } else {
+      button.classList.remove("scale-0");
     }
+  }
 
+  document.addEventListener("astro:page-load", () => {
     function backToTop() {
       const button = document.querySelector("#back-to-top");
       if (!button) return;
@@ -52,8 +53,8 @@ import { buttonVariants, cn } from "@/lib/utils";
 </script>
 <button
   id="back-to-top"
-  aria-label="back-to-top-button"
-  title="Back to Top Button"
+  aria-label="Back to top"
+  title="Back to top"
   class={cn(
     buttonVariants({ size: "icon" }),
     "fixed right-4 bottom-[4rem] scale-0 z-50 cursor-pointer duration-150 transition-transform rounded-full lg:left-[calc(100vw/2+400px)]"

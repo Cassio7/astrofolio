@@ -1,0 +1,38 @@
+---
+name: Tavolone
+type: side
+sourceCode: https://github.com/Cassio7/tavolone
+image: /og-images/projects/tavolone.png
+technologies:
+  - React
+  - TypeScript
+  - Vite
+  - Vitest
+description: Browser app to plan the seating of a group dinner, with a drag and drop floor plan and a count of the menus to order for each table.
+---
+
+![Tavolone: guest list, floor plan with the tables and menu count per table](/og-images/projects/tavolone.png)
+
+**Tavolone** (Italian for "big table") helps organize a dinner with a lot of people: who's coming, what they eat and where they sit. The result is a floor plan seen from above and a summary ready for the kitchen, like "Table 2: 3 Sushi, 2 Thai".
+
+It's a small project and still in progress. The interface is entirely in Italian.
+
+## How it works
+
+1. **Menus**: create the menus, each with its own color.
+2. **People**: add guests one per row, or paste a list or the columns of a spreadsheet.
+3. **Tables**: add round or rectangular tables and move them around the room, which resizes itself to fit.
+4. **Seats**: drag people onto the chairs, which take the color of their menu. Dropping someone on a taken seat swaps the two.
+
+## Other features
+
+- **Multiple events**, each with its own people, menus and tables, kept in sync between open tabs.
+- **Print** the floor plan, the list of guests per table and the place cards to cut out.
+- **Export** an event to JSON to open it again later, or the guest list to CSV.
+- **Undo and redo**, and tables that can also be moved with the keyboard.
+
+## Under the hood
+
+Everything runs client-side: no accounts, no server, no database. Data stays in the browser's `localStorage`.
+
+The project is open source on [GitHub](https://github.com/Cassio7/tavolone) under the MIT license.

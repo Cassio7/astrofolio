@@ -1,5 +1,4 @@
 ---
-import { buttonVariants, capitalizeFirstLetter } from "@/lib/utils";
 import Layout from "./layout.astro";
 import { SITE } from "@/lib/config";
 import { ArrowLeft } from "lucide-react";
@@ -50,7 +49,7 @@ const schema = {
   <main id="main" class="mx-auto w-full max-w-3xl flex-1" aria-label="Main content">
     <Pattern className="h-14">
       <div class="z-1 mx-2 mt-auto flex w-full items-center justify-between">
-        <LinkBtn ariaLabel="Back btn" href="/projects/">
+        <LinkBtn ariaLabel="Back to projects" href="/projects/">
           <ArrowLeft />
         </LinkBtn>
         <div>
@@ -65,7 +64,7 @@ const schema = {
           {
             preview && (
               <LinkBtn
-                ariaLabel="Deployed App"
+                ariaLabel="Preview"
                 variant="default"
                 target="_blank"
                 className="text-xs"
@@ -83,7 +82,7 @@ const schema = {
 
     <Box>
       <BoxHeader>
-        <BoxTitle className="text-2xl md:text-3xl">{capitalizeFirstLetter(title)}</BoxTitle>
+        <BoxTitle as="h1" className="text-2xl md:text-3xl">{title}</BoxTitle>
       </BoxHeader>
 
       <BoxContent className="space-y-4">

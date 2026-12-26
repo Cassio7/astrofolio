@@ -1,11 +1,13 @@
 ---
 interface Props {
   className?: string;
+  // "h1" for the page title, "h2" for the sections below it
+  as?: "h1" | "h2";
 }
 
-const { className } = Astro.props;
+const { className, as: Heading = "h2" } = Astro.props;
 ---
 
-<h2 class:list={["text-2xl font-extrabold tracking-tight text-primary sm:text-3xl", className]}>
+<Heading class:list={["text-2xl font-extrabold tracking-tight text-primary sm:text-3xl", className]}>
   <slot />
-</h2>
+</Heading>

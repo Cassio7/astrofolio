@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import ProjectLayout from "@/layouts/project-layout.astro";
 import { render } from "astro:content";
+import ContentImage from "@/components/ui/content-image.astro";
 
 export interface Props {
   project: CollectionEntry<"projects">;
@@ -31,5 +32,5 @@ const rendered = await render(project);
   image={project.data.image}
   description={project.data.description}
 >
-  <rendered.Content />
+  <rendered.Content components={{ img: ContentImage }} />
 </ProjectLayout>

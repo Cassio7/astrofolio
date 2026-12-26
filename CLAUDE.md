@@ -23,7 +23,7 @@ There is no test suite and no `lint` script. `eslint.config.js` exists but impor
 - **TypeScript** strict (`astro/tsconfigs/strict`), path alias `@/*` → `src/*`
 - shadcn-style color tokens (HSL CSS variables) and `cva`/`cn()` helpers in `src/lib/utils.ts`
 - Icons: `lucide-react`, `developer-icons`; fonts from `@fontsource` (Geist Sans, JetBrains Mono, Roboto Condensed)
-- `@vercel/analytics` and Astro `ClientRouter` (view transitions) in the base layout
+- Astro `ClientRouter` (view transitions) in the base layout
 
 ## Layout of the repo
 

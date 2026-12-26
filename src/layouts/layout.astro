@@ -11,7 +11,6 @@ import "@fontsource/roboto-condensed/600.css";
 import "@fontsource/roboto-condensed/700.css";
 import "@fontsource/roboto-condensed/800.css";
 
-import Analytics from "@vercel/analytics/astro";
 import { ClientRouter } from "astro:transitions";
 
 import { SITE } from "@/lib/config";
@@ -123,6 +122,5 @@ const structuredData = {
     <a href="#main" class="skip-link">Skip to content</a>
     <slot />
     <BackToTop />
-    <Analytics />
   </body>
 </html>
