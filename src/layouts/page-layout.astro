@@ -38,7 +38,7 @@ const { title, description, backLink } = Astro.props;
 
     <Box>
       <BoxHeader>
-        <BoxTitle className="text-3xl">{capitalizeFirstLetter(title)}</BoxTitle>
+        <BoxTitle as="h1" className="text-3xl">{capitalizeFirstLetter(title)}</BoxTitle>
       </BoxHeader>
       <BoxContent>
         {description}

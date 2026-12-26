@@ -1,5 +1,4 @@
 ---
-import { buttonVariants, capitalizeFirstLetter } from "@/lib/utils";
 import Layout from "./layout.astro";
 import { SITE } from "@/lib/config";
 import { ArrowLeft } from "lucide-react";
@@ -83,7 +82,7 @@ const schema = {
 
     <Box>
       <BoxHeader>
-        <BoxTitle className="text-2xl md:text-3xl">{capitalizeFirstLetter(title)}</BoxTitle>
+        <BoxTitle as="h1" className="text-2xl md:text-3xl">{title}</BoxTitle>
       </BoxHeader>
 
       <BoxContent className="space-y-4">
